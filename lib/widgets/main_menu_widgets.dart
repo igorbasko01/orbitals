@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../orbitals_game.dart';
 import 'base_menu_page.dart';
+import 'belt_management_widgets.dart';
 import 'menu_button.dart';
 import 'zoom_widgets.dart';
 
@@ -16,6 +17,7 @@ class MainMenuPage extends BaseMenuPage {
       top: const _MainHeader(),
       bottom: _MainControls(
         onZoomPressed: () => push(ZoomMenuPage()),
+        onOrbitersPressed: () => push(BeltManagementMenuPage()),
       ),
     );
   }
@@ -80,9 +82,11 @@ class _MainHeader extends StatelessWidget {
 
 class _MainControls extends StatelessWidget {
   final VoidCallback onZoomPressed;
+  final VoidCallback onOrbitersPressed;
 
   const _MainControls({
     required this.onZoomPressed,
+    required this.onOrbitersPressed,
   });
 
   @override
@@ -94,6 +98,12 @@ class _MainControls extends StatelessWidget {
           onPressed: onZoomPressed,
           icon: Icons.zoom_in,
           label: 'ZOOM',
+        ),
+        const SizedBox(width: 16),
+        MenuButton(
+          onPressed: onOrbitersPressed,
+          icon: Icons.public,
+          label: 'ORBITERS',
           isPrimary: true,
         ),
       ],

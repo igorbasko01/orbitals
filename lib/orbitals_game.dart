@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import 'package:orbitals/orbit_belt.dart';
 
 class OrbitalsGame extends FlameGame {
   late final Earth _earth;
+  final List<OrbitBelt> _belts = [];
+  late final UnmodifiableListView<OrbitBelt> belts = UnmodifiableListView(_belts);
 
   /// Notifies listeners when the zoom level changes
   final ValueNotifier<double> zoomLevel = ValueNotifier(1.0);
@@ -32,25 +35,18 @@ class OrbitalsGame extends FlameGame {
     await world.add(_earth);
 
     // Create three belts with different speeds and radii
-    final belts = [
-      OrbitBelt(radius: 50, angularSpeed: 1.1, maxOrbiterRadius: 5.0),
-      OrbitBelt(radius: 70, angularSpeed: -0.75, maxOrbiterRadius: 5.0),
-      OrbitBelt(radius: 90, angularSpeed: 0.45, maxOrbiterRadius: 5.0),
-    ];
-
-    // Add some initial orbiters to the belts
-    final colors = [
-      const Color(0xFF80CBC4),
-      const Color(0xFFFFAB91),
-      const Color(0xFFFFF59D),
-    ];
+    _belts.addAll([
+      OrbitBelt(radius: 50, angularSpeed: 1.1, maxOrbiterRadius: 5.0, color: const Color(0xFF80CBC4), name: 'INNER'),
+      OrbitBelt(radius: 70, angularSpeed: -0.75, maxOrbiterRadius: 5.0, color: const Color(0xFFFFAB91), name: 'MIDDLE'),
+      OrbitBelt(radius: 90, angularSpeed: 0.45, maxOrbiterRadius: 5.0, color: const Color(0xFFFFF59D), name: 'OUTER'),
+    ]);
 
     for (int i = 0; i < belts.length; i++) {
       final belt = belts[i];
       await world.add(belt);
 
       // Add one orbiter to each belt initially
-      belt.addOrbiter(Orbiter(radius: 5, color: colors[i]));
+      belt.addOrbiter(Orbiter(radius: 5, color: belt.color));
     }
   }
 
