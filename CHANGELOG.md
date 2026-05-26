@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/igorbasko01/orbitals/compare/v1.0.0...v1.0.1) (2026-05-26)
+
+
+### Bug Fixes
+
+* **workflow:** define HAS_KEYSTORE at job level to resolve unrecognized secrets context in step conditional ([#7](https://github.com/igorbasko01/orbitals/issues/7)) ([39c7450](https://github.com/igorbasko01/orbitals/commit/39c745091f6f5e7596341333203a4f12b9b52867))
+
 ## 1.0.0 (2026-05-26)
 
 
