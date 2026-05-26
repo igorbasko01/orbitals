@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
 
     steps:
     - uses: actions/checkout@v4
@@ -31,7 +33,7 @@ jobs:
       run: flutter pub get
 
     - name: Configure Keystore
-      if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      if: env.HAS_KEYSTORE == 'true'
       run: |
         echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
         echo "storePassword=$KEYSTORE_PASSWORD" > android/key.properties
