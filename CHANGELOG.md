@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/igorbasko01/orbitals/compare/v1.0.1...v1.0.2) (2026-05-26)
+
+
+### Bug Fixes
+
+* **workflow:** ignore garbage/newlines when decoding base64 keystore to prevent base64 input errors ([#9](https://github.com/igorbasko01/orbitals/issues/9)) ([69c0b19](https://github.com/igorbasko01/orbitals/commit/69c0b19a6c7911ff8276f1564ea21e0ffd2c7959))
+
 ## [1.0.1](https://github.com/igorbasko01/orbitals/compare/v1.0.0...v1.0.1) (2026-05-26)
 
 
