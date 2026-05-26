@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/igorbasko01/orbitals/compare/v1.0.2...v1.0.3) (2026-05-26)
+
+
+### Bug Fixes
+
+* **workflow:** use robust python3 based decoder for base64 keystore to handle all spacing, newlines, and escaping edge cases ([#11](https://github.com/igorbasko01/orbitals/issues/11)) ([8af236f](https://github.com/igorbasko01/orbitals/commit/8af236febb23f1f27bae1134498f2c5ec145be06))
+
 ## [1.0.2](https://github.com/igorbasko01/orbitals/compare/v1.0.1...v1.0.2) (2026-05-26)
 
 
