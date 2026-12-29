@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:orbitals/earth.dart';
 import 'package:orbitals/orbiter.dart';
 import 'package:orbitals/orbit_belt.dart';
+import 'package:orbitals/debris_spawner.dart';
 
-class OrbitalsGame extends FlameGame {
+class OrbitalsGame extends FlameGame with HasCollisionDetection {
   late final Earth _earth;
   final List<OrbitBelt> _belts = [];
   late final UnmodifiableListView<OrbitBelt> belts = UnmodifiableListView(_belts);
@@ -48,6 +49,8 @@ class OrbitalsGame extends FlameGame {
       // Add one orbiter to each belt initially
       belt.addOrbiter(Orbiter(radius: 5, color: belt.color));
     }
+
+    await world.add(DebrisSpawner(period: 3.0, spawnRadius: 300.0, speed: 45.0));
   }
 
   @override
